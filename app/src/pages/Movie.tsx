@@ -27,7 +27,6 @@ import {
   handleDeleteFavoritedMovie,
   handleAddReview,
   handleDeleteReview,
-  fetchSimilarMovies,
 } from "@/lib/MovieService";
 import MovieCard from "@/components/moviecard";
 
@@ -43,7 +42,6 @@ export default function MoviePage() {
 
   const [movie, setMovie] = useState(null);
   const [userReview, setUserReview] = useState(null);
-  const [similarMovies, setSimilarMovies] = useState([]);
 
   // Fetch the movie details and check if it's favorited when the user is authenticated
   useEffect(() => {
@@ -66,15 +64,6 @@ export default function MoviePage() {
           const userReview = movieData.reviews.find(
             (review) => review.user.id === authUser?.uid
           );
-          fetchSimilarMovies(movieData.description).then((similarMovies) => {
-            const similarResults = similarMovies?.filter(
-              (movie) => movie.id !== movieData.id
-            );
-            setSimilarMovies(
-              similarResults && similarResults.length > 1 ? similarResults : []
-            );
-            setMovie(movieData);
-          });
           setUserReview(userReview || null);
         }
         setLoading(false);
@@ -280,23 +269,6 @@ export default function MoviePage() {
             )}
           </div>
         ))}
-        {similarMovies && similarMovies.length > 1 ? (
-          <div className="my-10">
-            <h2 className="text-2xl font-bold mb-2">Similar Movies</h2>
-            <div className="grid grid-cols-4 gap-2">
-              {similarMovies.map((similarMovie) => (
-                <MovieCard
-                  id={similarMovie.id}
-                  title={similarMovie.title || "TBA"}
-                  imageUrl={similarMovie.imageUrl}
-                  rating={similarMovie.rating}
-                  genre={similarMovie.genre}
-                  tags={similarMovie.tags}
-                />
-              ))}
-            </div>
-          </div>
-        ) : null}
       </div>
     </div>
   );

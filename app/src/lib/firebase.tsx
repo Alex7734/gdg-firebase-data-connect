@@ -24,12 +24,13 @@ import { connectorConfig } from '@movie/dataconnect';
 import { createContext } from "react";
 
 const firebaseConfig = {
-  apiKey: "API_KEY",
-  authDomain: "PROJECT_ID.firebaseapp.com",
-  projectId: "PROJECT_ID",
-  storageBucket: "PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 const firebaseApp =
@@ -38,9 +39,13 @@ const firebaseApp =
 const auth = getAuth(firebaseApp);
 const dataconnect = getDataConnect(firebaseApp, connectorConfig);
 
-if (process.env.NODE_ENV === "development") {
-  connectDataConnectEmulator(dataconnect, "127.0.0.1", 9399, false);
-  connectAuthEmulator(auth, "http://localhost:9099");
+if (import.meta.env.DEV || process.env.NODE_ENV === "development") {
+  try {
+    connectDataConnectEmulator(dataconnect, "localhost", 9399, false);
+    connectAuthEmulator(auth, "http://localhost:9099", { disableWarnings: true });
+  } catch (error) {
+    console.log("Emulators already connected or connection failed:", error);
+  }
 }
 
 const AuthContext = createContext(auth);

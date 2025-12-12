@@ -49,9 +49,6 @@ export default function Navbar() {
             <img src={firebaseLogo} alt="Firebase Logo" width={30} height={30} className="mr-2" />
             <span className=" text-white text-lg font-bold hidden md:block">FriendlyMovies</span>
           </Link>
-          <Link to="/vectorsearch" className="text-gray-200 hover:text-white">
-            Vector Search
-          </Link>
         </div>
         <Link to="/advancedsearch" className="flex items-center text-gray-200 hover:text-white mx-auto">
           <FaSearch className="mr-2" />
